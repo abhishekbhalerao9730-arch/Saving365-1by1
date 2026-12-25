@@ -36,6 +36,10 @@ jobs:
           unzip -q Saving365_1by1_icon_pack.zip -d iconpack
           cp -r iconpack/app/src/main/res/. project/app/src/main/res/
 
+      - name: Add App Manifest
+        run: |
+          cp android/app/src/main/AndroidManifest.xml project/app/src/main/AndroidManifest.xml
+          
       - name: Build APK
         run: gradle -p project assembleDebug
 
